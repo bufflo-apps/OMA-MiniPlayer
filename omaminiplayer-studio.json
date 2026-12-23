@@ -1,0 +1,52 @@
+{
+  "apps": [
+    {
+      "alarm_seen_version": "",
+      "design": "Mini music player split from BuffloALL v11 MP3 (mini) module: small 440x620 window, menus (File/Edit/Tools/Help) + toolbar (add files/folder, manual rescan, search) + Now Playing + one 재생목록 list (= Queue, same tracks/order) + bottom progress bar and transport (prev/play-pause/next/stop/shuffle, volume). No saved 플레이리스트/library/explorer (that is OMA-MP3, no overlap). App name in title bar only, version omaminiplayer-v3 · v0.3.0 bottom corner, pastel caramel music-note icon (no face-like elements), fast tooltips.",
+      "features": [
+        "Add files (picker, drag & drop, Open-With argv plays first) and add folder (recursive manual scan with progress card, remembered for Rescan, no auto-play); duplicates skipped+counted, scan cap 20,000 tracks/folder with truncated count reported",
+        "Manual Rescan button rescans remembered folders and appends new tracks only; no auto-scan, no folder watching, no auto-play on startup (재생목록 restored as selection only)",
+        "재생목록 = Queue (same tracks, same order): double-click play, Ctrl/Shift multi-select, search filter, remove selected / clear all with preview+confirm; audio files never deleted",
+        "Transport: play/pause, prev (restart if >5s in), next, stop, shuffle, seek bar, volume; auto-advance through the list, stops at the end",
+        "Engine mpv first (IPC socket pause/seek/volume/position), ffplay second (SIGSTOP/SIGCONT pause, restart for seek/volume, duration unknown); neither found -> install guidance banner, no crash; AppImage env cleaned for the player child",
+        "10 themes (Black, Dark Green, Navy, Dark Gray, Cafe Caramel, Light Gray, Slate Blue, Beige Pink, Lavender, Clean White), pastel caramel default, English default / Korean saved",
+        "State ~/.local/share/omaminiplayer/state.json (settings, folders, 재생목록, current), no password/token/network",
+        "Common progress/status card: folder scan + file add show progress then done/failed; failures stay until closed",
+        "build-appimage.sh --install-deps installs mpv/ffmpeg/kdialog with build packages (apt/pacman); install does not change default music app"
+      ],
+      "github": "",
+      "id": "omaminiplayer",
+      "kind": "desktop",
+      "last_run_method": "",
+      "latest": "v3",
+      "links": [],
+      "memo": "OneMoreApp public name OMA-MiniPlayer. BuffloALL v11 mp3 mini module split (2026-12-23), deliberately not duplicating OMA-MP3 v2 (no 플레이리스트/library). Xubuntu 24.04 KDE X11 first, Arch KVM next. Core tests 15 (scan/dedupe/remove-current/next-shuffle/prev/player args/IPC/state defaults) + node JS syntax + bash/json checks + rustfmt parse done in build environment; Tauri full build blocked there by linker bus error on build scripts and real mpv/ffplay playback NOT yet confirmed — PC build/run test needed.",
+      "name": "OMA-MiniPlayer",
+      "site": "",
+      "versions": [
+        {
+          "blocked": false,
+          "date": "2026-12-24",
+          "memo": "",
+          "note": "Build fix only: remove_tracks double mutable borrow (E0499) fixed by destructuring MiniState fields. No feature or screen change. v1 does not build — do not build v1.",
+          "status": "최신",
+          "version": "v2"
+        },
+        {
+          "blocked": false,
+          "date": "2026-12-23",
+          "memo": "",
+          "note": "First version: BuffloALL v11 mini module split into a small standalone player. Folder/file add with manual scan only (Rescan button, no auto-scan/auto-play), one 재생목록 = Queue, play/pause/prev/next/stop/shuffle, progress bar + volume, mpv first / ffplay second, 10 themes, EN/KO.",
+          "status": "이전",
+          "version": "v1"
+        },
+        {
+          "version": "v3",
+          "date": "2026-12-24",
+          "note": "Display name unified to OMA-MiniPlayer (OMA- distribution naming). No functional change."
+        }
+      ],
+      "zip_prefix": "omaminiplayer"
+    }
+  ]
+}

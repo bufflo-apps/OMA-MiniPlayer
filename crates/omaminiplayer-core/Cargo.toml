@@ -1,0 +1,9 @@
+[package]
+name = "omaminiplayer-core"
+version = "0.3.0"
+edition = "2021"
+description = "OMA-MiniPlayer core logic (manual folder scan, 재생목록/Queue order, mpv/ffplay commands)"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

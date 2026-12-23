@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en" data-theme="caramel">
+<head>
+<meta charset="utf-8">
+<title>OMA-MiniPlayer</title>
+<link rel="stylesheet" href="themes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="progress.css">
+</head>
+<body>
+<!-- App name lives in the title bar only. Menus: File / Edit / Tools / Help.
+     One list only: 재생목록 (tracks in play order) = Queue (same order).
+     Saved 플레이리스트 (playlist names) belong to OMA-MP3, not here. -->
+<header id="menubar">
+  <nav id="menus">
+    <div class="menu" data-menu="file">
+      <button class="menuBtn" data-i18n="mFile">File</button>
+      <div class="menuPop" hidden>
+        <button data-action="addFiles" data-i18n="addFiles">Add files…</button>
+        <button data-action="addFolder" data-i18n="addFolder">Add folder…</button>
+        <button data-action="rescan" data-i18n="rescan">Rescan folders</button>
+        <hr>
+        <button data-action="quit" data-i18n="quit">Quit</button>
+      </div>
+    </div>
+    <div class="menu" data-menu="edit">
+      <button class="menuBtn" data-i18n="mEdit">Edit</button>
+      <div class="menuPop" hidden>
+        <button data-action="removeSelected" data-i18n="removeSelected">Remove selected from play list</button>
+        <button data-action="clearQueue" data-i18n="clearQueue">Clear play list…</button>
+      </div>
+    </div>
+    <div class="menu" data-menu="tools">
+      <button class="menuBtn" data-i18n="mTools">Tools</button>
+      <div class="menuPop" hidden>
+        <button data-action="toggleShuffle" id="menuShuffle">Shuffle: Off</button>
+      </div>
+    </div>
+    <div class="menu" data-menu="help">
+      <button class="menuBtn" data-i18n="mHelp">Help</button>
+      <div class="menuPop" hidden>
+        <button data-action="about" data-i18n="about">About / keys</button>
+        <button data-action="playerHelp" data-i18n="playerHelp">mpv/ffplay install guidance</button>
+      </div>
+    </div>
+  </nav>
+  <span class="spacer"></span>
+  <select id="themeSel" title="Theme"></select>
+  <select id="langSel" title="Language">
+    <option value="en">English</option>
+    <option value="ko">한국어</option>
+  </select>
+  <span id="demoBadge" hidden>DEMO</span>
+</header>
+
+<div id="toolbar">
+  <button id="addFilesBtn" data-i18n="addFilesBtn">＋ Files</button>
+  <button id="addFolderBtn" data-i18n="addFolderBtn">＋ Folder</button>
+  <button id="rescanBtn" data-i18n="rescanBtn">↻ Rescan</button>
+  <span class="spacer"></span>
+  <input id="search" type="search" spellcheck="false" placeholder="Search play list…">
+</div>
+
+<div id="noPlayer" hidden></div>
+
+<section id="nowBox">
+  <div id="nowTitle">—</div>
+  <div id="nowPath" class="muted"></div>
+</section>
+
+<main id="listSection">
+  <div class="colHead">
+    <span><span data-i18n="playList">Play List</span> · Queue <span id="listCount" class="muted"></span></span>
+    <span class="headBtns">
+      <button id="removeBtn" data-i18n="remove">Remove</button>
+      <button id="clearBtn" data-i18n="clear">Clear…</button>
+    </span>
+  </div>
+  <div id="listWrap">
+    <ol id="playList"></ol>
+    <div id="emptyMsg" class="empty" hidden></div>
+  </div>
+  <div id="folderLine" class="hint"></div>
+</main>
+
+<footer id="playerBar">
+  <div class="progressRow">
+    <span id="posTime">0:00</span>
+    <input id="progress" type="range" min="0" max="1000" value="0">
+    <span id="durTime">-:--</span>
+  </div>
+  <div class="transportRow">
+    <button id="prevBtn" class="tBtn" title="Previous">⏮</button>
+    <button id="playBtn" class="tBtn big" title="Play/Pause">▶</button>
+    <button id="nextBtn" class="tBtn" title="Next">⏭</button>
+    <button id="stopBtn" class="tBtn" title="Stop">⏹</button>
+    <button id="shuffleBtn" class="tBtn" title="Shuffle">🔀</button>
+    <span class="spacer"></span>
+    <span id="engineBadge" class="badge">mpv</span>
+    <span class="volIcon">🔊</span>
+    <input id="volume" type="range" min="0" max="100" value="80" title="Volume">
+    <span id="volNum">80</span>
+  </div>
+</footer>
+<div id="statusBar">
+  <span id="statusMsg"></span>
+  <span id="ver">omaminiplayer-v3 · v0.3.0</span>
+</div>
+
+<!-- Confirm dialog: preview first, then the user decides. -->
+<div id="modalBack" hidden>
+  <div id="modal">
+    <div id="modalTitle"></div>
+    <div id="modalBody"></div>
+    <div id="modalBtns">
+      <button id="modalCancel">Cancel</button>
+      <button id="modalOk" class="primary">OK</button>
+    </div>
+  </div>
+</div>
+
+<script src="progress.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
