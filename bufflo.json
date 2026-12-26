@@ -5,7 +5,7 @@
  "kind": "linux",
  "version": "v3",
  "display_version": "0.3.0",
- "released_at": "2026-12-25",
+ "released_at": "2026-12-27",
  "summary": "Mini music player split from BuffloALL v11 MP3 (mini) module: small 440x620 window, menus (File/Edit/Tools/Help) + toolbar (add files/folder, manual rescan, search) + Now Playing + one 재생목록 list (= Queue, same tracks/order) + bottom progress bar and transport (prev/play-pause/next/stop/shuffle, volume). No saved 플레이리스트/library/explorer (that is OMA MP3, no overlap). App name in title bar only, version omaminiplayer-v1 · v0.1.0 bottom corner, pastel caramel music-note icon (no face-like elements), fast tooltips.",
  "category": "데스크톱·유틸리티",
  "title_ko": "OMA-MiniPlayer",
